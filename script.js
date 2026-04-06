@@ -15,6 +15,18 @@ const totalEl = document.querySelector("#total");
 const payBtn = document.querySelector("#payBtn");
 const clearBtn = document.querySelector("#clearBtn");
 
+const saveCartToLocalStorage = () => {
+  localStorage.setItem("cart", JSON.stringify(cart));
+};
+
+const loadCartFromLocalStorage = () => {
+  const savedCart = localStorage.getItem("cart");
+
+  if (savedCart) {
+    cart = JSON.parse(savedCart);
+  }
+};
+
 const calculateTotal = () => {
   let total = 0;
   cart.forEach(item => (total += item.price));
@@ -42,6 +54,7 @@ const renderCart = () => {
 
     delBtn.addEventListener("click", () => {
       cart.splice(index, 1);
+      saveCartToLocalStorage();
       renderCart();
     });
 
@@ -58,6 +71,7 @@ const addToCartFromElement = (el) => {
   const price = Number(el.dataset.price);
 
   cart.push({ id, title, price });
+  saveCartToLocalStorage();
   renderCart();
 };
 
@@ -79,7 +93,6 @@ const applyFilter = (category) => {
 
 filterEl.addEventListener("change", () => applyFilter(filterEl.value));
 
-
 payBtn.addEventListener("click", () => {
   if (cart.length === 0) {
     alert("Корзина пуста");
@@ -87,12 +100,15 @@ payBtn.addEventListener("click", () => {
   }
   alert("Покупка прошла успешно!");
   cart = [];
+  saveCartToLocalStorage();
   renderCart();
 });
 
 clearBtn.addEventListener("click", () => {
   cart = [];
+  saveCartToLocalStorage();
   renderCart();
 });
 
+loadCartFromLocalStorage();
 renderCart();
