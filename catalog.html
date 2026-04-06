@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Книжная полка — Каталог</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <hr />
+
+  <h1>Каталог</h1>
+  <p>Выберите жанр для фильтрации и добавляйте книги в корзину.</p>
+
+  <!-- ФИЛЬТР -->
+  <section style="max-width: 900px; margin: 0 auto 16px auto;">
+    <label for="categoryFilter"><b>Фильтр по жанру:</b></label>
+    <select id="categoryFilter">
+      <option value="all">Все</option>
+      <option value="modern">Современная проза</option>
+      <option value="fantasy">Фантастика</option>
+      <option value="classic">Классика</option>
+    </select>
+  </section>
+
+  <!-- ТОВАРЫ -->
+  <section id="products" style="max-width: 900px; margin: 0 auto;">
+    <figure class="product" data-id="murakami" data-title="Трилогия крысы" data-price="549" data-category="modern">
+      <img
+        src="img/murakami_small.jpg"
+        alt="Трилогия крысы — Харуки Мураками (обложка)"
+        title="Трилогия крысы — Харуки Мураками"
+        width="220"
+      />
+      <figcaption>
+        <a href="murakami.html">Трилогия крысы (Харуки Мураками)</a><br />
+        <span>Цена: 549 ₽</span><br />
+        <button class="add-btn" type="button">Добавить в корзину</button>
+      </figcaption>
+    </figure>
+
+    <figure class="product" data-id="shusterman" data-title="Междумир" data-price="499" data-category="fantasy">
+      <img
+        src="img/shusterman_small.jpg"
+        alt="Междумир — Нил Шустерман (обложка)"
+        title="Междумир — Нил Шустерман"
+        width="220"
+      />
+      <figcaption>
+        <a href="shusterman.html">Междумир (Нил Шустерман)</a><br />
+        <span>Цена: 499 ₽</span><br />
+        <button class="add-btn" type="button">Добавить в корзину</button>
+      </figcaption>
+    </figure>
+
+    <figure class="product" data-id="hemingway" data-title="Старик и море" data-price="299" data-category="classic">
+      <img
+        src="img/hemingway_small.jpg"
+        alt="Старик и море — Эрнест Хемингуэй (обложка)"
+        title="Старик и море — Эрнест Хемингуэй"
+        width="220"
+      />
+      <figcaption>
+        <a href="hemingway.html">Старик и море (Э. Хемингуэй)</a><br />
+        <span>Цена: 299 ₽</span><br />
+        <button class="add-btn" type="button">Добавить в корзину</button>
+      </figcaption>
+    </figure>
+
+    <figure class="product" data-id="dostoevsky" data-title="Преступление и наказание" data-price="599" data-category="classic">
+      <img
+        src="img/dostoevsky_small.jpg"
+        alt="Преступление и наказание — Ф. М. Достоевский (обложка)"
+        title="Преступление и наказание — Ф. М. Достоевский"
+        width="220"
+      />
+      <figcaption>
+        <a href="dostoevsky.html">Преступление и наказание (Ф. М. Достоевский)</a><br />
+        <span>Цена: 599 ₽</span><br />
+        <button class="add-btn" type="button">Добавить в корзину</button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <hr />
+
+  <!-- КОРЗИНА -->
+  <section id="cartBox" style="max-width: 900px; margin: 0 auto;">
+    <h2 class="section-title">Корзина</h2>
+
+    <ul id="cartList" class="features"></ul>
+
+    <p id="total" style="max-width: 900px; margin: 10px auto; font-weight: 600;">
+      Итого: 0 ₽
+    </p>
+
+    <div style="max-width: 900px; margin: 0 auto;">
+      <button id="payBtn" type="button">Оплатить</button>
+      <button id="clearBtn" type="button">Очистить корзину</button>
+    </div>
+  </section>
+
+  <hr />
+
+  <footer>
+    <p>&copy; Все права защищены</p>
+  </footer>
+
+  <!-- JS подключаем перед закрывающим body -->
+  <script src="script.js"></script>
+</body>
+</html>
